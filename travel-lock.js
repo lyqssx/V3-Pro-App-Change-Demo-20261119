@@ -2,6 +2,8 @@
 (function () {
   var host = document.getElementById('demo');
   var pointerNotified = false;
+  var enabledNoticeSerial = 0;
+  var enabledNoticeTimer;
   function current() { return typeof state !== 'undefined' ? state : window.state; }
   current().travelLocked = new URLSearchParams(location.search).get('travel-lock') === '1';
   function isLocked() { return current().travelLocked === true; }
@@ -57,10 +59,30 @@
   }
   function setLocked(value) {
     if (value && !canEnable()) { updateTriggerStatus(); return false; }
-    current().travelLocked = !!value;
+    var s = current();
+    var wasLocked = s.travelLocked === true;
+    s.travelLocked = !!value;
     pointerNotified = false;
     var old = host.querySelector('[data-travel-lock-dialog]');
     if (old) old.remove();
+    if (s.travelLocked && !wasLocked) {
+      var id = 'travel-lock-enabled-' + (++enabledNoticeSerial);
+      s.controlNotice = {kind:'travel-lock-enabled',id:id,startedAt:Date.now(),backdrop:true,text:'Travel lock enabled.'};
+      if (window.v4View) window.v4View();
+      var toast = null;
+      if (s.page && s.page !== 'control') {
+        toast = document.createElement('div');
+        toast.className = 'ds-command-toast'; toast.setAttribute('role','status');
+        toast.textContent = 'Travel lock enabled.'; host.appendChild(toast);
+      }
+      clearTimeout(enabledNoticeTimer);
+      enabledNoticeTimer = setTimeout(function () {
+        if (toast) toast.remove();
+        if (!s.controlNotice || s.controlNotice.id !== id) return;
+        s.controlNotice = null;
+        if (window.v4View) window.v4View();
+      }, 5000);
+    }
     updateTriggerStatus();
     return true;
   }

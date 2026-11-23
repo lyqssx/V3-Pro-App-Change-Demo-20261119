@@ -54,10 +54,11 @@ test('travel lock cannot be enabled during an active or paused session',()=>{
  assert.equal(ctx.state.running,true);assert.equal(ctx.state.paused,paused);assert.equal(ctx.state.timer,83);assert.equal(ctx.state.controlNotice,undefined);}
 });
 
-test('enabling travel lock before pumping is silent and preserves idle state',()=>{
+test('enabling travel lock in standby shows a warm reminder and preserves idle state',()=>{
  const {ctx,layers}=load();ctx.state.running=false;ctx.state.paused=false;ctx.state.timer=0;
  ctx.V3ProTravelLock.setLocked(true);
  assert.equal(ctx.V3ProTravelLock.isLocked(),true);assert.equal(ctx.state.running,false);
  assert.equal(ctx.state.paused,false);assert.equal(ctx.state.timer,0);
- assert.equal(ctx.state.controlNotice,undefined);assert.equal(layers.length,0);
+ assert.equal(ctx.state.controlNotice.text,'Travel lock enabled.');assert.equal(layers.length,0);
+ const id=ctx.state.controlNotice.id;ctx.V3ProTravelLock.setLocked(true);assert.equal(ctx.state.controlNotice.id,id);
 });
