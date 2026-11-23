@@ -2,8 +2,6 @@
 (function () {
   var host = document.getElementById('demo');
   var pointerNotified = false;
-  var lockNoticeTimer = null;
-  var lockNoticeSerial = 0;
   function current() { return typeof state !== 'undefined' ? state : window.state; }
   current().travelLocked = new URLSearchParams(location.search).get('travel-lock') === '1';
   function isLocked() { return current().travelLocked === true; }
@@ -53,36 +51,35 @@
   ['pointerdown','pointermove','pointerup','click','keydown','input','change'].forEach(function (type) {
     window.addEventListener(type, guard, {capture:true, passive:false});
   });
-  function setLocked(value) {
+  function canEnable() {
     var s = current();
-    var wasLocked = s.travelLocked === true;
-    s.travelLocked = !!value;
+    return !s.running && s.modal !== 'fit';
+  }
+  function setLocked(value) {
+    if (value && !canEnable()) { updateTriggerStatus(); return false; }
+    current().travelLocked = !!value;
     pointerNotified = false;
     var old = host.querySelector('[data-travel-lock-dialog]');
     if (old) old.remove();
-    if (s.travelLocked && !wasLocked && s.running) {
-      // Simulate the device's lock/pause report; preserve the current session.
-      if (s.running) s.paused = true;
-      var id = 'travel-lock-enabled-' + (++lockNoticeSerial);
-      s.controlNotice = {kind:'travel-lock-enabled',id:id,startedAt:Date.now(),backdrop:true,
-        text:'Travel lock enabled. Pumping is paused.'};
-      clearTimeout(lockNoticeTimer);
-      lockNoticeTimer = setTimeout(function () {
-        if (!s.controlNotice || s.controlNotice.id !== id) return;
-        s.controlNotice = null;
-        if (window.v4View) window.v4View();
-      }, 5000);
-      if (window.v4View) window.v4View();
-    }
     updateTriggerStatus();
+    return true;
   }
   function updateTriggerStatus() {
+    var available = canEnable();
+    var button = document.querySelector('[data-travel-lock-trigger="on"]');
+    if (button) {
+      button.disabled = !available;
+      button.title = available ? '' : '仅待机状态可开启；请先结束当前吸奶会话';
+    }
     var status = document.querySelector('[data-travel-lock-status]');
-    if (status) status.textContent = '模拟设备：旅行锁' + (isLocked() ? '已打开' : '已关闭');
+    var message = '模拟设备：旅行锁' + (isLocked() ? '已打开' : '已关闭') +
+      (available ? '；仅待机状态可开启' : '；吸奶会话未结束，不能开启旅行锁');
+    if (status && status.textContent !== message) status.textContent = message;
   }
   function installTriggers() {
     var content = document.querySelector('.demo-trigger-content');
-    if (!content || content.querySelector('[data-travel-lock-controls]')) return;
+    if (!content) return;
+    if (content.querySelector('[data-travel-lock-controls]')) { updateTriggerStatus(); return; }
     content.insertAdjacentHTML('beforeend', '<section class="demo-trigger-group" data-travel-lock-controls><h3>旅行锁</h3><div class="demo-trigger-grid"><button type="button" class="demo-trigger-action is-primary" data-travel-lock-trigger="on"><b>旅行锁打开</b></button><button type="button" class="demo-trigger-action" data-travel-lock-trigger="off"><b>旅行锁关闭</b></button></div><p class="sa-trigger-status" data-travel-lock-status></p></section>');
     updateTriggerStatus();
   }
@@ -100,6 +97,6 @@
     installTriggers();
     new MutationObserver(installTriggers).observe(document.body, {childList:true, subtree:true});
   }
-  window.V3ProTravelLock = {isLocked:isLocked, setLocked:setLocked, showBlocked:showNotice};
+  window.V3ProTravelLock = {canEnable:canEnable, isLocked:isLocked, setLocked:setLocked, showBlocked:showNotice};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 }());

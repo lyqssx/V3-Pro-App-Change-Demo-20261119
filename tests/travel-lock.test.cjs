@@ -6,7 +6,7 @@ const path=require('node:path');
 function load(search=''){
   const handlers={};const layers=[];
   const host={contains:t=>t.inside!==false,querySelector:s=>s==='[data-travel-lock-dialog]'?layers[0]||null:null,appendChild:n=>layers.push(n)};
-  const ctx={state:{travelLocked:false,running:true,paused:false,levelL:2,levelR:4},URLSearchParams,location:{search},setTimeout(){},clearTimeout(){},MutationObserver:class{observe(){}},
+  const ctx={state:{travelLocked:false,running:false,paused:false,levelL:2,levelR:4},URLSearchParams,location:{search},setTimeout(){},clearTimeout(){},MutationObserver:class{observe(){}},
     addEventListener(t,fn){(handlers[t]??=[]).push(fn);},
     document:{readyState:'loading',getElementById:()=>host,querySelector:()=>null,addEventListener(){},createElement:()=>({setAttribute(){},remove(){layers.splice(layers.indexOf(this),1);}})}};
   ctx.window=ctx;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../travel-lock.js'),'utf8'),ctx);
@@ -18,7 +18,7 @@ test('locked device rejects commands but allows page navigation',()=>{
   const {ctx,dispatch}=load();ctx.V3ProTravelLock.setLocked(true);
   for(const name of ['start','pause','finish','mode','manual','confirm','speed'])assert.equal(dispatch('click',action(name)).stopped,true,name);
   for(const name of ['list','home','device','control','cancel'])assert.equal(dispatch('click',action(name)).stopped,undefined,name);
-  assert.equal(ctx.state.running,true);assert.equal(ctx.state.paused,true);assert.equal(ctx.state.levelL,2);
+  assert.equal(ctx.state.running,false);assert.equal(ctx.state.paused,false);assert.equal(ctx.state.levelL,2);
 });
 test('drag, native range and keyboard command paths are blocked',()=>{
   const {ctx,dispatch}=load();ctx.V3ProTravelLock.setLocked(true);
@@ -48,14 +48,10 @@ test('unlock trigger overrides a locked URL seed and restores command availabili
   assert.equal(ctx.V3ProTravelLock.isLocked(),false);
 });
 
-test('device lock report pauses but preserves the session; unlocking does not resume',()=>{
- const {ctx}=load();ctx.state.timer=83;ctx.state.selectedProgram='Milk Boost';
- ctx.V3ProTravelLock.setLocked(true);
- assert.equal(ctx.state.running,true);assert.equal(ctx.state.paused,true);assert.equal(ctx.state.timer,83);
- assert.equal(ctx.state.controlNotice.text,'Travel lock enabled. Pumping is paused.');
- const id=ctx.state.controlNotice.id;ctx.V3ProTravelLock.setLocked(true);assert.equal(ctx.state.controlNotice.id,id);
- ctx.V3ProTravelLock.setLocked(false);assert.equal(ctx.state.paused,true);assert.equal(ctx.state.timer,83);
- assert.equal(ctx.state.selectedProgram,'Milk Boost');
+test('travel lock cannot be enabled during an active or paused session',()=>{
+ for(const paused of [false,true]){const {ctx}=load();ctx.state.running=true;ctx.state.paused=paused;ctx.state.timer=83;
+ assert.equal(ctx.V3ProTravelLock.setLocked(true),false);assert.equal(ctx.V3ProTravelLock.isLocked(),false);
+ assert.equal(ctx.state.running,true);assert.equal(ctx.state.paused,paused);assert.equal(ctx.state.timer,83);assert.equal(ctx.state.controlNotice,undefined);}
 });
 
 test('enabling travel lock before pumping is silent and preserves idle state',()=>{

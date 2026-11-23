@@ -33,6 +33,5 @@ Product screens, dialogs and user messages are in English. The reviewer Trigger 
 
 Night light: reopening restores the last non-zero brightness level; without valid memory it starts at level 1. Screen/button brightness is 5%–80%.
 
-Travel lock: enabling the simulated device lock pauses the active session and displays "Travel lock enabled. Pumping is paused." Unlocking does not automatically resume pumping.
 
-Before a session starts, enabling travel lock is silent. The pause reminder appears only when an active session receives the device lock report.
+Travel lock can only be enabled in standby, outside an unfinished pumping session. Enabling it is silent; an active or paused pumping session prevents activation. While locked, starting pumping is blocked and opens the unlock guide.
