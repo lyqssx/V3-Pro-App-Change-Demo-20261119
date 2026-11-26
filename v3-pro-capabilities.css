@@ -459,3 +459,9 @@ html body #demo .v4-control .r49-boost-card[data-r49-boost-state] {
 
 #demo .v3-pro-night-light[data-auto="false"] .v3-pro-night-light__thumb { width:24px; height:24px; padding:0; border-radius:50%; }
 #demo .v3-pro-night-light[data-connected="false"] .v3-pro-night-light__switch, #demo .v3-pro-night-light[data-connected="false"] .v3-pro-night-light__track { opacity:.4; cursor:default; }
+
+/* Figma 10130:90844 running state: two cups with per-side elapsed labels. */
+#demo .v4-control > .v3-pro-main-visual.is-running { top:72px!important; width:330px!important; height:154px!important; left:50%!important; transform:translateX(-50%)!important; display:block!important; overflow:visible!important; }
+#demo .v3-pro-paired-device-frame { position:relative; width:330px; height:154px; }
+#demo .v3-pro-paired-device-frame > img { display:block; width:330px; height:auto; object-fit:contain; }
+#demo .v3-pro-paired-labels { display:flex; justify-content:space-between; padding:0 35px; color:#240f1b; font-size:16px; line-height:22px; font-weight:400; }
