@@ -331,7 +331,13 @@
     if (old) old.remove();
     var warning = document.createElement('div');
     warning.className = 'v57-side-warning';
-    warning.innerHTML = '<div class="v57-side-warning__sheet" role="dialog" aria-modal="true" aria-label="Cannot turn off both sides"><h3>Cannot turn off both sides</h3><p>To stop pumping on both sides, choose End Pumping. Choose Cancel to keep the current session unchanged.</p><div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel</button></div></div>';
+    var running = !!state.running;
+    var art = running
+      ? '<div class="v57-warning-art v57-warning-art--cups"><img src="./assets/figma-review-r2/control-pumps.png" alt="Two breast cups"></div>'
+      : '<div class="v57-warning-art v57-warning-art--pump"><img src="./assets/v3-pro-main.png" alt="V3 Pro pump"></div>';
+    warning.innerHTML = running
+      ? '<div class="v57-side-warning__sheet v57-side-warning__sheet--running" role="dialog" aria-modal="true" aria-label="Cannot turn off both sides"><h3>Cannot turn off both sides</h3><p>To stop pumping on both sides, choose End Pumping. Choose Cancel to keep the current session unchanged.</p>' + art + '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel</button></div></div>'
+      : '<div class="v57-side-warning__sheet v57-side-warning__sheet--idle" role="dialog" aria-modal="true" aria-label="无法关闭两侧"><h3>无法关闭两侧</h3><p>你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。</p>' + art + '<div><button type="button" data-v57-warning-cancel>知道了</button></div></div>';
     root.appendChild(warning);
     warning.querySelector('[data-v57-warning-cancel]').addEventListener('click', function (event) {
       event.preventDefault(); event.stopImmediatePropagation(); warning.remove();

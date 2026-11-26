@@ -337,3 +337,13 @@
 #demo .v57-side-warning__sheet > button.v57-warning-close { position:absolute; top:8px; right:8px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.58); box-shadow:0 4px 18px rgba(30,10,22,.04); color:#240f1b; cursor:pointer; }
 #demo .v57-warning-close img { display:block; width:24px; height:24px; }
 #demo .v57-side-warning__sheet h3 { padding-right:36px; }
+
+#demo .v57-warning-art { display:flex; align-items:center; justify-content:center; margin:18px 0; overflow:hidden; border-radius:20px; background:#f8f7f7; }
+#demo .v57-warning-art--pump { height:92px; }
+#demo .v57-warning-art--pump img { width:220px; height:auto; }
+#demo .v57-warning-art--cups { height:78px; }
+#demo .v57-warning-art--cups img { width:220px; height:auto; }
+#demo .v57-side-warning__sheet--idle { width:330px; }
+#demo .v57-side-warning__sheet--running { width:330px; }
+#demo .v57-side-warning__sheet--idle > div:last-child { display:block; }
+#demo .v57-side-warning__sheet--idle > div:last-child button { width:100%; background:#90002e; color:#fff; }
