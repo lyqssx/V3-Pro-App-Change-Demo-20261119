@@ -87,7 +87,7 @@ test('last-side warning offers only end and cancel; cancel preserves state',()=>
     const {ctx}=load('stimulation',{root:{querySelectorAll:()=>[link],querySelector:()=>null,appendChild(){}},document:{createElement:()=>warning}});
     ctx.state.levelEnabledL=false;ctx.state.running=true;ctx.state.paused=false;
     const e={preventDefault(){},stopImmediatePropagation(){}};click(e);
-    assert.match(warning.innerHTML,/>Cancel Turn Off</);
+    assert.match(warning.innerHTML,/>Cancel</);
     assert.doesNotMatch(warning.innerHTML,/warning-close|warning-open|开启左侧|开启右侧/);
     callbacks['[data-v57-warning-'+action+']'](e);
     assert.equal(removed,true);assert.equal(ctx.state.levelEnabledL,false);assert.equal(ctx.state.levelEnabledR,true);

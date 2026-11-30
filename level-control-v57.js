@@ -351,7 +351,7 @@
     }
     var warning = showSideWarning(
       '<h3>Cannot turn off both sides</h3><p>Both sides cannot be turned off at the same time. Would you like to end pumping?</p>' +
-      '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel Turn Off</button></div>',
+      '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel</button></div>',
       'running', true
     );
     warning.querySelector('[data-v57-warning-end]').addEventListener('click', function (event) {
