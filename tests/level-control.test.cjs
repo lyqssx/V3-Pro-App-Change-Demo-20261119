@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 function load(mode='stimulation',dom={}) {
   const listeners={}; let warning=null;
-  const root={querySelectorAll:()=>[],...dom.root};
+  const root={querySelector:()=>null,querySelectorAll:()=>[],...dom.root};
   const ctx={state:{mode,levelL:2,levelR:4,levelEnabledL:true,levelEnabledR:true},root,
     document:{querySelector:s=>s==='.v57-side-warning'?warning:null,...dom.document},
     MutationObserver:class{observe(){}},
@@ -87,7 +87,7 @@ test('last-side warning offers only end and cancel; cancel preserves state',()=>
     const {ctx}=load('stimulation',{root:{querySelectorAll:()=>[link],querySelector:()=>null,appendChild(){}},document:{createElement:()=>warning}});
     ctx.state.levelEnabledL=false;ctx.state.running=true;ctx.state.paused=false;
     const e={preventDefault(){},stopImmediatePropagation(){}};click(e);
-    assert.match(warning.innerHTML,/>Cancel</);
+    assert.match(warning.innerHTML,/>Cancel Turn Off</);
     assert.doesNotMatch(warning.innerHTML,/warning-close|warning-open|开启左侧|开启右侧/);
     callbacks['[data-v57-warning-'+action+']'](e);
     assert.equal(removed,true);assert.equal(ctx.state.levelEnabledL,false);assert.equal(ctx.state.levelEnabledR,true);

@@ -61,33 +61,6 @@
     }
   }
 
-  function toggleSide(side) {
-    var s = getState();
-    var enabledKey = side === 'r' ? 'levelEnabledR' : 'levelEnabledL';
-    var levelKey = side === 'r' ? 'levelR' : 'levelL';
-    var memoryKey = side === 'r' ? 'levelMemoryR' : 'levelMemoryL';
-    if (typeof s[enabledKey] !== 'boolean') s[enabledKey] = Number(s[levelKey]) > 0;
-    if (s[enabledKey]) {
-      if (Number(s[levelKey]) > 0) s[memoryKey] = Number(s[levelKey]);
-      s[enabledKey] = false;
-    } else {
-      s[levelKey] = Number(s[levelKey]) > 0 ? Number(s[levelKey]) : Math.max(1, Number(s[memoryKey]) || 1);
-      s[enabledKey] = true;
-      s[memoryKey] = s[levelKey];
-    }
-    render();
-  }
-  window.__toggleV57Side = toggleSide;
-
-  document.addEventListener('click', function (event) {
-    var button = event.target.closest && event.target.closest('[data-v57-suction]');
-    if (!button) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    toggleSide(button.getAttribute('data-v57-suction'));
-  }, true);
-
-
   function sanitize() {
     var s = getState();
     if (s.mode === 'mixed') s.mode = 'stimulation';

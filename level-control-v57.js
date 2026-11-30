@@ -166,41 +166,38 @@
   }
 
 
+  var openNoticeKey = 'v3-pro-side-open-notice-shown';
+  var openNoticeShown = false;
+  try {
+    openNoticeShown = localStorage.getItem(openNoticeKey) === '1';
+  } catch {}
+  window.resetV3ProSideOpenNotice = function () {
+    openNoticeShown = false;
+    try { localStorage.removeItem(openNoticeKey); } catch {}
+  };
+
   function toggleSide(side) {
-    var levelKey = side === 'r' ? 'levelR' : 'levelL';
-    var memoryKey = side === 'r' ? 'levelMemoryR' : 'levelMemoryL';
     var enabledKey = side === 'r' ? 'levelEnabledR' : 'levelEnabledL';
-    if (state[enabledKey]) {
-      if (Number(state[levelKey]) > 0) state[memoryKey] = state[levelKey];
-      state[enabledKey] = false;
-    } else {
-      state[levelKey] = Number(state[levelKey]) > 0 ? state[levelKey] : 1;
-      state[memoryKey] = state[levelKey];
-      state[enabledKey] = true;
+    var otherKey = side === 'r' ? 'levelEnabledL' : 'levelEnabledR';
+    var enabling = !state[enabledKey];
+    if (!enabling && state[otherKey] === false) {
+      showBothOffPrompt();
+      return;
     }
-    if (typeof v4View === 'function') v4View();
+    state[enabledKey] = enabling;
+    syncSideDom(side, enabling);
+    syncBothDom();
+    if (enabling && state.running && !state.paused && !openNoticeShown) {
+      showSideWarning(
+        '<h3>Starting suction on this side</h3><p>This side will start pumping at the level currently shown.</p>' +
+        '<div><button type="button" data-v57-warning-cancel>Got it</button></div>',
+        'idle'
+      );
+      openNoticeShown = true;
+      try { localStorage.setItem(openNoticeKey, '1'); } catch {}
+    }
   }
-  window.__toggleV57Side = toggleSide;
-
-  function disableSide(side) {
-    var levelKey = side === 'r' ? 'levelR' : 'levelL';
-    var memoryKey = side === 'r' ? 'levelMemoryR' : 'levelMemoryL';
-    var enabledKey = side === 'r' ? 'levelEnabledR' : 'levelEnabledL';
-    if (Number(state[levelKey]) > 0) state[memoryKey] = state[levelKey];
-    state[enabledKey] = false;
-    if (typeof v4View === 'function') v4View();
-  }
-
-  function restoreSide(side) {
-    var levelKey = side === 'r' ? 'levelR' : 'levelL';
-    var memoryKey = side === 'r' ? 'levelMemoryR' : 'levelMemoryL';
-    var enabledKey = side === 'r' ? 'levelEnabledR' : 'levelEnabledL';
-    state[levelKey] = Number(state[levelKey]) > 0 ? state[levelKey] : 1;
-    if (Number(state[levelKey]) <= 0) state[levelKey] = Math.max(1, Number(state[memoryKey]) || 1);
-    state[memoryKey] = state[levelKey];
-    state[enabledKey] = true;
-    if (typeof v4View === 'function') v4View();
-  }
+  window.__applyV57SideToggle = window.__toggleV57Side = toggleSide;
 
   window.addEventListener('input', function (event) {
     var range = event.target.closest && event.target.closest('#demo [data-v57-range]');
@@ -326,24 +323,42 @@
     if (both) both.setAttribute('aria-disabled', String(!enabled));
   }
 
-  function showBothOffPrompt() {
+  function showSideWarning(content, variant) {
     var old = root.querySelector('.v57-side-warning');
     if (old) old.remove();
     var warning = document.createElement('div');
     warning.className = 'v57-side-warning';
-    var running = !!state.running;
-    var art = running
-      ? '<div class="v57-warning-art v57-warning-art--cups"><img src="./assets/figma-review-r2/control-pumps.png" alt="Two breast cups"></div>'
-      : '<div class="v57-warning-art v57-warning-art--pump"><img src="./assets/v3-pro-main.png" alt="V3 Pro pump"></div>';
-    warning.innerHTML = running
-      ? '<div class="v57-side-warning__sheet v57-side-warning__sheet--running" role="dialog" aria-modal="true" aria-label="Cannot turn off both sides"><h3>Cannot turn off both sides</h3><p>To stop pumping on both sides, choose End Pumping. Choose Cancel to keep the current session unchanged.</p>' + art + '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel</button></div></div>'
-      : '<div class="v57-side-warning__sheet v57-side-warning__sheet--idle" role="dialog" aria-modal="true" aria-label="无法关闭两侧"><h3>无法关闭两侧</h3><p>你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。</p>' + art + '<div><button type="button" data-v57-warning-cancel>知道了</button></div></div>';
+    warning.innerHTML = '<div class="v57-side-warning__sheet v57-side-warning__sheet--' +
+      variant + '" role="dialog" aria-modal="true" aria-labelledby="v57-warning-title">' +
+      content.replace('<h3>', '<h3 id="v57-warning-title">') + '</div>';
     root.appendChild(warning);
     warning.querySelector('[data-v57-warning-cancel]').addEventListener('click', function (event) {
-      event.preventDefault(); event.stopImmediatePropagation(); warning.remove();
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      warning.remove();
     });
+    return warning;
+  }
+
+  function showBothOffPrompt() {
+    if (!state.running && !state.paused) {
+      showSideWarning(
+        '<h3>无法关闭两侧</h3><p>你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。</p>' +
+        '<div class="v57-warning-art v57-warning-art--pump"><img src="./assets/v3-pro-main.png" alt="V3 Pro pump"></div>' +
+        '<div><button type="button" data-v57-warning-cancel>知道了</button></div>',
+        'idle'
+      );
+      return;
+    }
+    var warning = showSideWarning(
+      '<h3>Cannot turn off both sides</h3><p>Both sides cannot be turned off at the same time. Would you like to end pumping?</p>' +
+      '<div class="v57-warning-art v57-warning-art--cups"><img src="./assets/figma-review-r2/control-pumps.png" alt="Two breast cups"></div>' +
+      '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel Turn Off</button></div>',
+      'running'
+    );
     warning.querySelector('[data-v57-warning-end]').addEventListener('click', function (event) {
-      event.preventDefault(); event.stopImmediatePropagation();
+      event.preventDefault();
+      event.stopImmediatePropagation();
       state.running = false;
       state.paused = false;
       state.modal = 'log';
@@ -360,16 +375,7 @@
       link.addEventListener('click', function (event) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        var side = link.dataset.v57SideToggle;
-        var enabledKey = side === 'l' ? 'levelEnabledL' : 'levelEnabledR';
-        var otherKey = side === 'l' ? 'levelEnabledR' : 'levelEnabledL';
-        if (state[enabledKey] && state[otherKey] === false) {
-          showBothOffPrompt();
-          return;
-        }
-        state[enabledKey] = !state[enabledKey];
-        syncSideDom(side, state[enabledKey]);
-        syncBothDom();
+        toggleSide(link.dataset.v57SideToggle);
       });
     });
   }

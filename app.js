@@ -51,6 +51,10 @@ window.__toggleV57Suction = function (side, element) {
     element.dataset.v57Handled = '1';
     setTimeout(function () { delete element.dataset.v57Handled; }, 250);
   }
+  if (typeof window.__applyV57SideToggle === 'function') {
+    window.__applyV57SideToggle(side);
+    return;
+  }
   const right = side === 'r';
   const valueKey = right ? 'levelR' : 'levelL';
   const memoryKey = right ? 'levelMemoryR' : 'levelMemoryL';

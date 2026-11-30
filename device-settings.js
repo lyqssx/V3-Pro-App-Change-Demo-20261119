@@ -168,7 +168,10 @@
       else if (action === 'dialog-confirm') {
         if (dialog === 'rename') { var input = root.querySelector('[data-settings-name]'); preferences.name = input.value.trim() || 'V3 Pro'; save(); }
         if (dialog === 'restore') { submit(function () { preferences = Object.assign({}, defaults); delete preferences.leakAlerts; publishAdaptive(); save(); reportLeakState(defaults.leakAlerts); }); }
-        if (dialog === 'delete') { state.page = 'device'; }
+        if (dialog === 'delete') {
+          if (typeof window.resetV3ProSideOpenNotice === 'function') window.resetV3ProSideOpenNotice();
+          state.page = 'device';
+        }
         dialog = null; if (!render(true)) window.v4View();
       } else { dialog = action; render(true); }
     }, true);
