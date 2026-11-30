@@ -404,7 +404,7 @@
       severity: severity, side: f.side, source: 'pumping', pumpAction: 'continued',
       userAction: 'none', resolutionStatus: 'active', detectedAt: now(), resolvedAt: null});
     if (severity === 'major') state.air2SessionSummaryKind = 'major-leak';
-    f.message = '漏气已在后台记录；吸奶不中断，结束后下次进入子首页展示佩戴指引。';
+    f.message = 'Air leak logged. Pumping continues. The Fit Guide appears the next time you open the pump home screen after ending this session.';
     // Remove only seal-check feedback; never pause, resume or replace the running page.
     root.querySelectorAll('.sa-status').forEach(function (node) { node.remove(); });
     syncTriggerStatus();
@@ -1196,12 +1196,12 @@
   }
 
   function triggerGroupMarkup() {
-    return '<section class="demo-trigger-group sa-trigger-group"><h3>漏气模拟</h3>' +
+    return '<section class="demo-trigger-group sa-trigger-group"><h3>Simulate Air Leaks</h3>' +
       '<div class="demo-trigger-grid">' +
-        '<button class="demo-trigger-action" type="button" data-sa-trigger="minor-leak"><b>轻微漏气</b></button>' +
-        '<button class="demo-trigger-action is-primary" type="button" data-sa-trigger="serious-leak-left"><b>严重漏气 · 左侧</b></button>' +
-        '<button class="demo-trigger-action is-primary" type="button" data-sa-trigger="serious-leak-right"><b>严重漏气 · 右侧</b></button>' +
-        '<button class="demo-trigger-action is-primary" type="button" data-sa-trigger="serious-leak-both"><b>严重漏气 · 双侧</b></button>' +
+        '<button class="demo-trigger-action" type="button" data-sa-trigger="minor-leak"><b>Minor air leak</b></button>' +
+        '<button class="demo-trigger-action is-primary" type="button" data-sa-trigger="serious-leak-left"><b>Major air leak · left</b></button>' +
+        '<button class="demo-trigger-action is-primary" type="button" data-sa-trigger="serious-leak-right"><b>Major air leak · right</b></button>' +
+        '<button class="demo-trigger-action is-primary" type="button" data-sa-trigger="serious-leak-both"><b>Major air leak · both sides</b></button>' +
       '</div><p class="sa-trigger-status" data-sa-trigger-status></p></section>';
   }
 
@@ -1219,7 +1219,7 @@
     var target = document.querySelector('[data-sa-trigger-status]');
     var f = flow();
     if (!target) return;
-    target.textContent = f.message || '选择漏气类型以模拟设备上报。';
+    target.textContent = f.message || 'Select an air leak to simulate a device report.';
   }
 
   function onClick(event) {

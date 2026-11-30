@@ -343,8 +343,8 @@
   function showBothOffPrompt() {
     if (!state.running && !state.paused) {
       showSideWarning(
-        '<h3>无法关闭两侧</h3><p>你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。</p>' +
-        '<div><button type="button" data-v57-warning-cancel>知道了</button></div>',
+        '<h3>Cannot turn off both sides</h3><p>Turn on the other side before turning this side off.</p>' +
+        '<div><button type="button" data-v57-warning-cancel>Got it</button></div>',
         'idle', true
       );
       return;

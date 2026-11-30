@@ -86,7 +86,7 @@
       return out+'</div></section>';
     }
     host.className='demo-trigger-root';
-    html='<button class="demo-trigger-toggle" type="button" aria-expanded="false"><span>触发器</span></button><section class="demo-trigger-panel" role="dialog"><header class="demo-trigger-head"><div><h2 class="demo-trigger-title">事件模拟</h2></div><button class="demo-trigger-close" type="button">×</button></header><div class="demo-trigger-content">';
+    html='<button class="demo-trigger-toggle" type="button" aria-expanded="false"><span>Triggers</span></button><section class="demo-trigger-panel" role="dialog"><header class="demo-trigger-head"><div><h2 class="demo-trigger-title">Simulate Events</h2></div><button class="demo-trigger-close" type="button">×</button></header><div class="demo-trigger-content">';
     html+=group('Air leak','air-leak');
     html+=group('Let-down','letdown');
     html+=group('Battery','battery');

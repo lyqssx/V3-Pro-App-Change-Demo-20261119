@@ -47,7 +47,7 @@
   function installPreview() {
     var panel = document.querySelector('.demo-trigger-content');
     if (!panel || panel.querySelector('[data-notice-scroll-preview-group]')) return;
-    panel.insertAdjacentHTML('beforeend', '<section class="demo-trigger-group" data-notice-scroll-preview-group><h3>消息提醒演示</h3><div class="demo-trigger-grid"><button type="button" class="demo-trigger-action" data-notice-scroll-preview><b>温馨提示（5 秒）</b></button></div></section>');
+    panel.insertAdjacentHTML('beforeend', '<section class="demo-trigger-group" data-notice-scroll-preview-group><h3>Notification Preview</h3><div class="demo-trigger-grid"><button type="button" class="demo-trigger-action" data-notice-scroll-preview><b>Show notification (5 seconds)</b></button></div></section>');
   }
   function preview() {
     var s = current();

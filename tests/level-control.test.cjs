@@ -106,13 +106,13 @@ test('level one uses the same off/on retention as every other valid level',()=>{
   }
 });
 
-test('idle last-side warning uses Chinese acknowledgment copy',()=>{
+test('idle last-side warning uses English acknowledgment copy',()=>{
   const callbacks={};let removed=false;
   const warning={innerHTML:'',querySelector:s=>({addEventListener:(_,fn)=>callbacks[s]=fn}),remove(){removed=true;}};
   const link={dataset:{v57SideToggle:'r'},addEventListener:(_,fn)=>link.handler=fn};
   const {ctx}=load('stimulation',{root:{querySelectorAll:()=>[link],querySelector:()=>null,appendChild(){}},document:{createElement:()=>warning}});
   ctx.state.levelEnabledL=false;ctx.state.running=false;link.handler({preventDefault(){},stopImmediatePropagation(){}});
-  assert.doesNotMatch(warning.innerHTML,/<img/);assert.match(warning.innerHTML,/你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。/);
-  assert.match(warning.innerHTML,/>知道了</);assert.doesNotMatch(warning.innerHTML,/End Pumping|Cancel/);
+  assert.doesNotMatch(warning.innerHTML,/<img/);assert.match(warning.innerHTML,/Turn on the other side before turning this side off[.]/);
+  assert.match(warning.innerHTML,/>Got it</);assert.doesNotMatch(warning.innerHTML,/End Pumping|Cancel/);
   callbacks['[data-v57-warning-cancel]']({preventDefault(){},stopImmediatePropagation(){}});assert.equal(removed,true);
 });

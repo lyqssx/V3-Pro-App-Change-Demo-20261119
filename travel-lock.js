@@ -91,18 +91,18 @@
     var button = document.querySelector('[data-travel-lock-trigger="on"]');
     if (button) {
       button.disabled = !available;
-      button.title = available ? '' : '仅待机状态可开启；请先结束当前吸奶会话';
+      button.title = available ? '' : 'Available in standby. End the current pumping session first.';
     }
     var status = document.querySelector('[data-travel-lock-status]');
-    var message = '模拟设备：旅行锁' + (isLocked() ? '已打开' : '已关闭') +
-      (available ? '；仅待机状态可开启' : '；吸奶会话未结束，不能开启旅行锁');
+    var message = 'Simulated travel lock: ' + (isLocked() ? 'on' : 'off') +
+      (available ? '. Available in standby only.' : '. End the current pumping session to enable it.');
     if (status && status.textContent !== message) status.textContent = message;
   }
   function installTriggers() {
     var content = document.querySelector('.demo-trigger-content');
     if (!content) return;
     if (content.querySelector('[data-travel-lock-controls]')) { updateTriggerStatus(); return; }
-    content.insertAdjacentHTML('beforeend', '<section class="demo-trigger-group" data-travel-lock-controls><h3>旅行锁</h3><div class="demo-trigger-grid"><button type="button" class="demo-trigger-action is-primary" data-travel-lock-trigger="on"><b>旅行锁打开</b></button><button type="button" class="demo-trigger-action" data-travel-lock-trigger="off"><b>旅行锁关闭</b></button></div><p class="sa-trigger-status" data-travel-lock-status></p></section>');
+    content.insertAdjacentHTML('beforeend', '<section class="demo-trigger-group" data-travel-lock-controls><h3>Travel Lock</h3><div class="demo-trigger-grid"><button type="button" class="demo-trigger-action is-primary" data-travel-lock-trigger="on"><b>Enable travel lock</b></button><button type="button" class="demo-trigger-action" data-travel-lock-trigger="off"><b>Disable travel lock</b></button></div><p class="sa-trigger-status" data-travel-lock-status></p></section>');
     updateTriggerStatus();
   }
   document.addEventListener('click', function (event) {
