@@ -210,5 +210,9 @@ root.addEventListener('click', event => {
   }
   view();
 });
-setInterval(() => { if (!state.running || state.paused) return; state.timer += 1; view(); }, 1000);
+setInterval(() => {
+  if (!state.running || state.paused) return;
+  state.timer += 1;
+  if (!root.querySelector('.v57-side-warning')) view();
+}, 1000);
 view();

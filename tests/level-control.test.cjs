@@ -112,7 +112,7 @@ test('idle last-side warning uses Chinese acknowledgment copy',()=>{
   const link={dataset:{v57SideToggle:'r'},addEventListener:(_,fn)=>link.handler=fn};
   const {ctx}=load('stimulation',{root:{querySelectorAll:()=>[link],querySelector:()=>null,appendChild(){}},document:{createElement:()=>warning}});
   ctx.state.levelEnabledL=false;ctx.state.running=false;link.handler({preventDefault(){},stopImmediatePropagation(){}});
-  assert.match(warning.innerHTML,/assets\/v3-pro-main.png/);assert.match(warning.innerHTML,/你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。/);
+  assert.doesNotMatch(warning.innerHTML,/<img/);assert.match(warning.innerHTML,/你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。/);
   assert.match(warning.innerHTML,/>知道了</);assert.doesNotMatch(warning.innerHTML,/End Pumping|Cancel/);
   callbacks['[data-v57-warning-cancel]']({preventDefault(){},stopImmediatePropagation(){}});assert.equal(removed,true);
 });

@@ -8,5 +8,8 @@ function air2IntegratedMilk(second,side){var total=0,t=Math.max(0,Math.floor(sec
 function air2ShowNotice(kind,text){state.controlNotice={kind:kind,text:text,id:Date.now()};setTimeout(function(){if(state.controlNotice&&state.controlNotice.kind===kind){state.controlNotice=null;v4View();}},3600);}
 function air2FinishFullBowl(){if(air2DemoRun.finishing)return;air2DemoRun.finishing=true;state.running=false;state.paused=false;air2ShowNotice('complete','One bowl is full. Pumping has finished.');setTimeout(function(){state.controlNotice=null;state.modal='log';air2DemoRun.finishing=false;v4View();},750);}
 function air2PaintRun(){if(!state.running||state.paused)return;var t=state.timer||0,flow=air2FlowAt(t);state.flowKind=air2FlowKind(flow);state.flowRate=flow;state.milkL=air2Round(air2IntegratedMilk(t,'l'));state.milkR=air2Round(air2IntegratedMilk(t,'r'));if(state.milkL>=AIR2_BOWL_CAPACITY_OZ||state.milkR>=AIR2_BOWL_CAPACITY_OZ){state.milkL=AIR2_BOWL_CAPACITY_OZ;state.milkR=AIR2_BOWL_CAPACITY_OZ;air2FinishFullBowl();}}
-setInterval(function(){if(!state.running||state.paused)return;air2PaintRun();v4View();},1000);
+setInterval(function(){if (!state.running || state.paused || root.querySelector('.v57-side-warning')) return;
+  air2PaintRun();
+  v4View();
+},1000);
 document.addEventListener('click',function(event){var start=event.target.closest('#demo [data-v4="start"]');if(!start)return;air2DemoRun={prompted:false,autoMoved:false,finishing:false};state.controlNotice=null;state.flowKind='none';state.milkL=0;state.milkR=0;state.timer=0;},true);

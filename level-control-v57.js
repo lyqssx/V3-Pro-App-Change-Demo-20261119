@@ -323,13 +323,13 @@
     if (both) both.setAttribute('aria-disabled', String(!enabled));
   }
 
-  function showSideWarning(content, variant) {
+  function showSideWarning(content, variant, lastSide = false) {
     var old = root.querySelector('.v57-side-warning');
     if (old) old.remove();
     var warning = document.createElement('div');
     warning.className = 'v57-side-warning';
     warning.innerHTML = '<div class="v57-side-warning__sheet v57-side-warning__sheet--' +
-      variant + '" role="dialog" aria-modal="true" aria-labelledby="v57-warning-title">' +
+      variant + (lastSide ? ' v57-side-warning__sheet--last-side' : '') + '" role="dialog" aria-modal="true" aria-labelledby="v57-warning-title">' +
       content.replace('<h3>', '<h3 id="v57-warning-title">') + '</div>';
     root.appendChild(warning);
     warning.querySelector('[data-v57-warning-cancel]').addEventListener('click', function (event) {
@@ -344,17 +344,15 @@
     if (!state.running && !state.paused) {
       showSideWarning(
         '<h3>无法关闭两侧</h3><p>你只能同时关闭一侧的泵阀，若要关闭本侧泵阀，请先开启另一侧。</p>' +
-        '<div class="v57-warning-art v57-warning-art--pump"><img src="./assets/v3-pro-main.png" alt="V3 Pro pump"></div>' +
         '<div><button type="button" data-v57-warning-cancel>知道了</button></div>',
-        'idle'
+        'idle', true
       );
       return;
     }
     var warning = showSideWarning(
       '<h3>Cannot turn off both sides</h3><p>Both sides cannot be turned off at the same time. Would you like to end pumping?</p>' +
-      '<div class="v57-warning-art v57-warning-art--cups"><img src="./assets/figma-review-r2/control-pumps.png" alt="Two breast cups"></div>' +
       '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel Turn Off</button></div>',
-      'running'
+      'running', true
     );
     warning.querySelector('[data-v57-warning-end]').addEventListener('click', function (event) {
       event.preventDefault();
