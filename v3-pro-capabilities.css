@@ -462,6 +462,34 @@ html body #demo .v4-control .r49-boost-card[data-r49-boost-state] {
 
 /* Figma 10130:90844 running state: two cups with per-side elapsed labels. */
 #demo .v4-control > .v3-pro-main-visual.is-running { top:115px!important; left:0!important; right:0!important; width:100%!important; height:auto!important; transform:none!important; }
-#demo .v3-pro-paired-device-frame { display:flex; justify-content:center; gap:20px; }
-#demo .v3-pro-cup { width:120px; text-align:center; color:#240f1b; font-size:16px; line-height:22px; }
-#demo .v3-pro-cup img { display:block; position:static; width:104px; height:104px; margin:8px auto 12px; object-fit:contain; }
+#demo .v3-pro-paired-device-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 180px;
+}
+#demo .v3-pro-cup {
+  display: flex;
+  flex: 0 0 120px;
+  flex-direction: column;
+  align-items: center;
+  color: #240f1b;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: .28px;
+}
+#demo .v3-pro-cup img {
+  display: block;
+  position: static;
+  width: 104px;
+  height: 104px;
+  margin: 8px auto 12px;
+  object-fit: contain;
+}
+#demo .v3-pro-cup [data-cup-time] {
+  display: grid;
+  height: 28px;
+  place-items: center;
+  white-space: nowrap;
+}

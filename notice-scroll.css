@@ -10,6 +10,9 @@
   position:relative!important; z-index:auto!important; top:auto!important; right:auto!important; left:auto!important;
   display:block!important; width:180px!important; height:180px!important; margin:0 auto!important; transform:none!important;
 }
+#demo .v4-control .v3-control-scroll > .v3-pro-main-visual.is-running {
+  width: 100% !important;
+}
 #demo .v4-control .v3-control-scroll > .v4-controls {
   position:relative!important; z-index:auto!important; inset:auto!important; width:100%!important; height:auto!important;
   display:flex!important; flex-direction:column; gap:16px; box-sizing:border-box;
