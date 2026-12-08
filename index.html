@@ -1,14 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#f9f7f5"><link rel="manifest" href="./manifest.webmanifest"><title>V3 Pro Leak Detection</title>
 <script>
   (() => {
-    if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
-
     const url = new URL(location.href);
-    for (const key of [
-      'side-off', 'travel-lock', 'device-connected', 'command-result',
-      'language-package', 'language-result', 'language-stage', 'language-target'
-    ]) {
-      url.searchParams.delete(key);
+    const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    if (reloading) {
+      for (const key of [
+        'side-off', 'travel-lock', 'device-connected', 'command-result',
+        'language-package', 'language-result', 'language-stage', 'language-target'
+      ]) {
+        url.searchParams.delete(key);
+      }
+    } else if (url.searchParams.get('screen')) {
+      return;
     }
     url.searchParams.set('screen', 'control-manual-idle');
     history.replaceState(history.state, '', url);
