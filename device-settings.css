@@ -145,3 +145,7 @@ body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-root { top:56p
 #demo .v3-unlock-target--heart { left:58.442623%; top:34%; transform:translate(-50%,-50%) rotate(-3deg); }
 #demo .v3-unlock-target--right { left:75.163934%; top:46%; transform:translate(-50%,-50%) rotate(-3deg); }
 #demo .v3-unlock-duration { position:static; display:block; width:fit-content; margin:8px auto 0; padding:0; background:transparent; font-size:12px; line-height:18px; }
+
+/* Keep language simulations visible when the language picker is open. */
+body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-content > .demo-trigger-group:not([data-device-language-controls]) { display: none; }
+body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-content > [data-device-language-controls] { margin-top: 0; }

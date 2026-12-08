@@ -184,6 +184,7 @@
     var heading = flowPage && languageFlow.route === 'ota' ? 'Language Pack Update' : flowPage || state.page === 'device-language' ? 'Device Language' : 'Setting';
     var languageDemo = state.page === 'device-language' || flowPage;
     var toolbar = chrome(heading);
+    if (languageDemo) installLanguageTriggers();
     if (flowPage) toolbar = toolbar.replace('<button class="ds-back" data-settings-action="back" aria-label="Back"><img src="' + asset + 'back.svg" alt=""></button>', '');
     root.innerHTML = '<section class="v4 ds-page" data-language-demo="' + languageDemo + '">' + toolbar + content + '<i class="ds-home-indicator"></i>' + modal() + '</section>';
     scroll = root.querySelector('.ds-content'); if (scroll) scroll.scrollTop = top;

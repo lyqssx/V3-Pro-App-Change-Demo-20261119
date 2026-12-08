@@ -9,7 +9,7 @@ function load(saved = {}, search = '') {
   const root = {querySelector(){return null;},appendChild(el){notices.push(el.textContent);}};
   const ctx = {state:{page:'control'},location:{search},URLSearchParams,Promise,Number,JSON,
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
-    document:{readyState:'loading',getElementById:()=>root,addEventListener(){},createElement:()=>({setAttribute(){},remove(){}})},
+    document:{readyState:'loading',querySelector:()=>null,getElementById:()=>root,addEventListener(){},createElement:()=>({setAttribute(){},remove(){}})},
     setTimeout(fn){if(typeof fn==='function')fn();return 1;},clearTimeout(){}};
   ctx.window = ctx; ctx.v4View=()=>{};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../device-settings.js'),'utf8'),ctx);
