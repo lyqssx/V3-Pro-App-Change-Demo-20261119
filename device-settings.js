@@ -13,15 +13,35 @@
   var reportedLeakEnabled = null;
   var leakSettingPending = false;
   var deviceLanguageStorageKey = 'v3-pro-device-language';
-  // Demo options only. Production options come from the device's capabilities.
+  // First-release regional coverage, with shared English shown once.
+  // Demo codes identify picker options. Device protocol identifiers are separate.
   var deviceLanguages = [
     {code:'en', label:'English'},
     {code:'zh-CN', label:'简体中文'},
-    {code:'zh-TW', label:'繁體中文'},
-    {code:'ja', label:'日本語'},
-    {code:'es', label:'Español'},
     {code:'fr', label:'Français'},
-    {code:'de', label:'Deutsch'}
+    {code:'de', label:'Deutsch'},
+    {code:'nl-BE', label:'Nederlands (België)'},
+    {code:'nl', label:'Nederlands'},
+    {code:'pt', label:'Português'},
+    {code:'es', label:'Español'},
+    {code:'it', label:'Italiano'},
+    {code:'pl', label:'Polski'},
+    {code:'da', label:'Dansk'},
+    {code:'fi', label:'Suomi'},
+    {code:'no', label:'Norsk'},
+    {code:'sv', label:'Svenska'},
+    {code:'ar', label:'العربية'},
+    {code:'id', label:'Bahasa Indonesia'},
+    {code:'vi', label:'Tiếng Việt'},
+    {code:'fil', label:'Filipino'},
+    {code:'ms', label:'Bahasa Melayu'},
+    {code:'th', label:'ไทย'},
+    {code:'ja', label:'日本語'},
+    {code:'zh-TW', label:'繁體中文'},
+    {code:'cs', label:'Čeština'},
+    {code:'ru', label:'Русский'},
+    {code:'kk', label:'Қазақ тілі'},
+    {code:'uz', label:'Oʻzbekcha'}
   ];
   var deviceLanguage = 'en';
   var deviceLanguagePending = false;
@@ -125,7 +145,7 @@
   function deviceLanguagePage() {
     return '<main class="ds-language-content"><p class="ds-language-note">This changes the device language only. Your app language stays the same.</p><div class="ds-card ds-language-list" role="radiogroup" aria-label="Device language">' + deviceLanguages.map(function (item) {
       var selected = item.code === deviceLanguage;
-      return '<button type="button" role="radio" aria-checked="' + selected + '" data-device-language="' + item.code + '" ' + (deviceLanguagePending ? 'disabled' : '') + '><span>' + escapeText(item.label) + '</span>' + (selected ? '<span class="ds-language-check" aria-hidden="true">✓</span>' : '') + '</button>';
+      return '<button type="button" role="radio" aria-checked="' + selected + '" data-device-language="' + item.code + '" ' + (deviceLanguagePending ? 'disabled' : '') + '><span dir="auto">' + escapeText(item.label) + '</span>' + (selected ? '<span class="ds-language-check" aria-hidden="true">✓</span>' : '') + '</button>';
     }).join('') + '</div></main>';
   }
   function languageResultIcon(success) {
