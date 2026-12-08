@@ -15,6 +15,8 @@ var AIR2_SCREEN_REGISTRY = [
   { id:'milkboost-expression', title:'12 Milk Boost / Expression', group:'Active Program', figma:'1:16254', state:{ page:'control', mode:'expression', auto:true, running:true, selectedProgram:'Milk Boost', timer:128, milkL:6.5, milkR:6.9 }, previous:['milkboost-stimulation'], next:['log-amount'] },
   { id:'log-amount', title:'13 Save Milk Volume', group:'Results', figma:'1:13633', state:{ page:'control', modal:'log', mode:'expression', auto:true, running:false, selectedProgram:'Milk Boost', timer:1200, milkL:7.1, milkR:7.1 }, previous:['milkboost-expression'], next:['logged'] },
   { id:'logged', title:'14 Saved', group:'Results', figma:'3:5292', state:{ page:'control', modal:'logged', mode:'expression', running:false, timer:1200, milkL:7.1, milkR:7.1 }, previous:['log-amount'], next:['home-result'] },
-  { id:'home-result', title:'15 子首页 / 完成Results', group:'Results', state:{ page:'home', hasLogged:true, running:false, timer:1200, milkL:7.1, milkR:7.1 }, previous:['logged'], next:[] }
+  { id:'home-result', title:'15 子首页 / 完成Results', group:'Results', state:{ page:'home', hasLogged:true, running:false, timer:1200, milkL:7.1, milkR:7.1 }, previous:['logged'], next:['settings'] },
+  { id:'settings', title:'16 Device Settings', group:'Device Settings', state:{ page:'settings' }, previous:['home-result','control-manual-idle'], next:['device-language'] },
+  { id:'device-language', title:'17 Device Language', group:'Device Settings', state:{ page:'device-language' }, previous:['settings'], next:[] }
 ];
 var AIR2_SCREEN_RELATIONS = AIR2_SCREEN_REGISTRY.reduce((map, screen) => { map[screen.id] = { previous:screen.previous || [], next:screen.next || [] }; return map; }, {});

@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
-function load(saved = {}) {
+function load(saved = {}, search = '') {
   const storage = new Map(Object.entries(saved));
   const notices = [];
   const root = {querySelector(){return null;},appendChild(el){notices.push(el.textContent);}};
-  const ctx = {state:{page:'control'},location:{search:''},URLSearchParams,Promise,Number,JSON,
+  const ctx = {state:{page:'control'},location:{search},URLSearchParams,Promise,Number,JSON,
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     document:{readyState:'loading',getElementById:()=>root,addEventListener(){},createElement:()=>({setAttribute(){},remove(){}})},
     setTimeout(){return 1;},clearTimeout(){}};
@@ -52,4 +52,29 @@ test('old removed automatic-on setting cannot survive in saved preferences', asy
   assert.equal(api.snapshot().brightness,80);
   await api.setAdaptiveBrightness(true);
   assert.equal('nightAuto' in JSON.parse(storage.get('v3-pro-device-settings')),false);
+});
+test('device language changes only after acknowledgement and is stored on the device',async()=>{
+  const {ctx,api,storage}=load();
+  assert.equal(api.deviceLanguage(),'en');
+  const command=api.setDeviceLanguage('zh-CN');
+  assert.equal(api.deviceLanguage(),'en','must not present an unacknowledged language as active');
+  assert.equal(await command,true);
+  assert.equal(api.deviceLanguage(),'zh-CN');
+  assert.equal(api.deviceLanguageLabel(),'简体中文');
+  assert.equal(storage.get('v3-pro-device-language'),'zh-CN');
+  assert.equal(ctx.state.v3ProCapabilities.deviceLanguage,'zh-CN');
+  api.refreshDeviceState();
+  assert.equal(api.deviceLanguage(),'zh-CN');
+});
+test('device language failure, timeout, travel lock, disconnection and unsupported values preserve the reported state',async()=>{
+  for(const search of ['?command-result=failed','?command-result=timeout','?travel-lock=1','?device-connected=0']){
+    const {api,storage}=load({'v3-pro-device-language':'en'},search);
+    assert.equal(await api.setDeviceLanguage('fr'),false);
+    assert.equal(api.deviceLanguage(),'en');
+    assert.equal(storage.get('v3-pro-device-language'),'en');
+  }
+  const {api}=load();
+  assert.equal(await api.setDeviceLanguage('not-supported'),false);
+  assert.equal(api.reportDeviceLanguage('not-supported'),false);
+  assert.equal(api.deviceLanguage(),'en');
 });

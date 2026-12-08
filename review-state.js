@@ -17,9 +17,9 @@
 
   v4View();
 
-  /* Control pages are interactive product demos. Keep the review seed state,
+  /* Control and settings pages are interactive product demos. Keep the seed state,
      but do not freeze the rendered controls into a static screenshot. */
-  if (screen.state && screen.state.page === 'control' && screen.state.modal == null) {
+  if (screen.state && ['control','settings','device-info','device-language'].includes(screen.state.page) && screen.state.modal == null) {
     state.reviewFrozen = false;
     state.reviewScreenId = screen.id;
     root.dataset.reviewScreen = screen.id;

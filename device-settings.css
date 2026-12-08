@@ -49,6 +49,17 @@ body:has(#demo .ds-page) .demo-trigger-root { display:none!important; }
 #demo .ds-general b { font-size:14px; font-weight:500; }
 #demo .ds-general span { display:flex; align-items:center; gap:8px; color:#9f969b; font-size:14px; }
 #demo .ds-general i { width:8px; height:8px; background:#eb4747; border-radius:50%; }
+#demo .ds-general button[data-settings-action="language"] span { min-width:0; }
+#demo .ds-general button[data-settings-action="language"] .ds-chevron { flex:none; }
+#demo .ds-language-content { position:absolute; inset:137px 0 32px; overflow-y:auto; scrollbar-width:none; padding:0 16px 22px; }
+#demo .ds-language-content::-webkit-scrollbar { display:none; }
+#demo .ds-language-list { padding:0 20px; }
+#demo .ds-language-list button { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:64px; padding:0; border:0; background:transparent; color:#240f1b; text-align:left; font-size:16px; line-height:24px; }
+#demo .ds-language-list button+button { border-top:1px solid #f0eded; }
+#demo .ds-language-list button[aria-checked="true"] { color:#90002e; font-weight:500; }
+#demo .ds-language-list button:disabled { cursor:default; }
+#demo .ds-language-check { flex:none; width:24px; color:#90002e; text-align:right; font-size:20px; line-height:24px; }
+#demo .ds-language-note { margin:16px 12px 0; color:#9f969b; font-size:12px; line-height:18px; }
 #demo .ds-delete { width:100%; height:52px; color:#eb4747; font-size:16px; border-radius:52px; }
 #demo .ds-home-indicator { position:absolute; bottom:11px; left:50%; transform:translateX(-50%); width:134px; height:6px; border-radius:12px; background:#9f969b; opacity:.4; pointer-events:none; }
 #demo .ds-info-content { position:absolute; inset:142px 16px 40px; overflow-y:auto; }
