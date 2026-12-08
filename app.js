@@ -35,6 +35,8 @@ const state = {
   speed: 5,
   both: false,
   timer: 0,
+  sideTimerL: 0,
+  sideTimerR: 0,
   milkL: 0,
   milkR: 0,
   selectedProgram: null,
@@ -88,6 +90,7 @@ window.addEventListener('click', function (event) {
 
 let holdTimer = null;
 let fitTimer = null;
+let observedSessionTimer = state.timer;
 const fmt = n => String(n).padStart(2, '0');
 const time = n => `${fmt(Math.floor(n / 60))}:${fmt(n % 60)}`;
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -210,9 +213,28 @@ root.addEventListener('click', event => {
   }
   view();
 });
+function resetSideTimers(seconds = state.timer) {
+  const elapsed = Math.max(0, Math.floor(Number(seconds) || 0));
+  state.sideTimerL = elapsed;
+  state.sideTimerR = elapsed;
+  observedSessionTimer = elapsed;
+}
+
+document.addEventListener('click', event => {
+  const start = event.target.closest && event.target.closest('#demo [data-v4="start"], #demo [data-v4="confirm"]');
+  if (start) resetSideTimers(0);
+}, true);
+
 setInterval(() => {
+  const elapsed = Math.max(0, Math.floor(Number(state.timer) || 0));
+  // Screen seeds and session changes own the shared timer. Re-sync before
+  // advancing either side so a reopened run always starts from zero.
+  if (elapsed !== observedSessionTimer) resetSideTimers(elapsed);
   if (!state.running || state.paused) return;
-  state.timer += 1;
+  state.timer = elapsed + 1;
+  if (state.levelEnabledL !== false) state.sideTimerL += 1;
+  if (state.levelEnabledR !== false) state.sideTimerR += 1;
+  observedSessionTimer = state.timer;
   if (!root.querySelector('.v57-side-warning')) view();
 }, 1000);
 view();

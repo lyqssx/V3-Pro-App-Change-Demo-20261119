@@ -33,18 +33,30 @@
   function replaceProductVisuals() {
     if (!root) return;
     var pumpRow = root.querySelector('.v4-control .v4-pump-row');
-    if (pumpRow && !pumpRow.querySelector('.v3-pro-device-frame')) {
+    var running = pumpRow && currentState().running;
+    if (pumpRow && !pumpRow.querySelector(running ? '.v3-pro-paired-device-frame' : '.v3-pro-device-frame')) {
       pumpRow.className = 'v4-pump-row v3-pro-main-visual ' + (currentState().running ? 'is-running' : 'is-idle');
       if (currentState().running) {
-        var elapsed = Math.max(0, Math.floor(Number(currentState().timer) || 0));
-        var elapsedText = String(Math.floor(elapsed / 60)).padStart(2, '0') + ':' + String(elapsed % 60).padStart(2, '0');
-        pumpRow.innerHTML = '<div class="v3-pro-paired-device-frame" aria-label="Two breast cups"><img src="./assets/figma-review-r2/control-pumps.png" alt="Two breast cups"><div class="v3-pro-paired-labels"><span>L ' + elapsedText + '</span><span>R ' + elapsedText + '</span></div></div>';
+        var cups = ['L', 'R'].map(function (side) {
+          return '<div class="v3-pro-cup"><img src="./assets/figma-v3-control/milk-bowl-front.png" alt="V3 Pro breast cup"><span data-cup-time="' + side + '"></span></div>';
+        }).join('');
+        pumpRow.innerHTML = '<div class="v3-pro-paired-device-frame">' + cups + '</div>';
       } else {
         pumpRow.innerHTML = '<div class="v3-pro-device-frame" aria-label="V3 Pro pump">' +
           '<span class="v3-pro-device-reflection" aria-hidden="true"><img src="./assets/v3-pro-device-reflection.png" alt=""></span>' +
           '<span class="v3-pro-device-main"><img src="./assets/v3-pro-main.png" alt=""></span>' +
         '</div>';
       }
+    }
+
+    if (running) {
+      pumpRow.querySelectorAll('[data-cup-time]').forEach(function (label) {
+        var sideSeconds = label.dataset.cupTime === 'L' ? currentState().sideTimerL : currentState().sideTimerR;
+        if (!Number.isFinite(Number(sideSeconds))) sideSeconds = currentState().timer;
+        var elapsed = clock(sideSeconds);
+        var text = label.dataset.cupTime + ' ' + elapsed;
+        if (label.textContent !== text) label.textContent = text;
+      });
     }
 
     var dockPumps = root.querySelector('.v4-home-dock .h7-pump-pair, .v4-home-dock .v4-dock-pumps');

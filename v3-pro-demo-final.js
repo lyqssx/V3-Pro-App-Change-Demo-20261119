@@ -18,7 +18,7 @@
         var expression = s.mode === 'expression';
         var timer = s.running ? '<span class="v3-pro-manual-timer">' + time(s.timer || 0) + '</span>' : '';
         function tab(mode, label, active) {
-          var icon = mode === 'stimulation' && active ? '<span class="v3-pro-heart" aria-hidden="true"><span data-figma-heart-shader></span></span>' : '<img class="v3-pro-mode-icon v3-pro-mode-icon--' + mode + '" src="./assets/figma-v3-control/' + mode + '-' + (active ? 'on' : 'off') + '.svg" alt="">';
+          var icon = mode === 'stimulation' && active ? '<span class="v3-pro-heart" aria-hidden="true"></span>' : '<img class="v3-pro-mode-icon v3-pro-mode-icon--' + mode + '" src="./assets/figma-v3-control/' + mode + '-' + (active ? 'on' : 'off') + '.svg" alt="">';
           return '<button type="button" class="v3-pro-manual-tab' + (active ? ' is-active' : '') + '" data-v4="mode" data-mode="' + mode + '" aria-pressed="' + active + '">' + icon + '<span>' + label + '</span></button>';
         }
         return '<section class="v3-pro-manual-card" aria-label="Manual pumping modes">' +
