@@ -59,7 +59,7 @@ body:has(#demo .ds-page) .demo-trigger-root { display:none!important; }
 #demo .ds-language-list button[aria-checked="true"] { color:#90002e; font-weight:500; }
 #demo .ds-language-list button:disabled { cursor:default; }
 #demo .ds-language-check { flex:none; width:24px; color:#90002e; text-align:right; font-size:20px; line-height:24px; }
-#demo .ds-language-note { margin:16px 12px 0; color:#9f969b; font-size:12px; line-height:18px; }
+#demo .ds-language-note { margin:0 12px 12px; color:#9f969b; font-size:12px; line-height:18px; }
 #demo .ds-delete { width:100%; height:52px; color:#eb4747; font-size:16px; border-radius:52px; }
 #demo .ds-home-indicator { position:absolute; bottom:11px; left:50%; transform:translateX(-50%); width:134px; height:6px; border-radius:12px; background:#9f969b; opacity:.4; pointer-events:none; }
 #demo .ds-info-content { position:absolute; inset:142px 16px 40px; overflow-y:auto; }

@@ -123,10 +123,10 @@
       '<button class="ds-delete ds-card" data-settings-action="delete">Delete</button></main>';
   }
   function deviceLanguagePage() {
-    return '<main class="ds-language-content"><div class="ds-card ds-language-list" role="radiogroup" aria-label="Device language">' + deviceLanguages.map(function (item) {
+    return '<main class="ds-language-content"><p class="ds-language-note">This changes the device language only. Your app language stays the same.</p><div class="ds-card ds-language-list" role="radiogroup" aria-label="Device language">' + deviceLanguages.map(function (item) {
       var selected = item.code === deviceLanguage;
       return '<button type="button" role="radio" aria-checked="' + selected + '" data-device-language="' + item.code + '" ' + (deviceLanguagePending ? 'disabled' : '') + '><span>' + escapeText(item.label) + '</span>' + (selected ? '<span class="ds-language-check" aria-hidden="true">✓</span>' : '') + '</button>';
-    }).join('') + '</div><p class="ds-language-note">This changes the device language only. Your app language stays the same.</p></main>';
+    }).join('') + '</div></main>';
   }
   function languageResultIcon(success) {
     return '<div class="ds-language-result-icon ' + (success ? 'is-success' : 'is-failed') + '" aria-hidden="true">' + (success ? '✓' : '!') + '</div>';
