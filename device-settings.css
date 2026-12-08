@@ -86,6 +86,29 @@ body:has(#demo .ds-page) .demo-trigger-root { display:none!important; }
 #demo .ds-switch[aria-disabled="true"], #demo .ds-brightness input[aria-disabled="true"] { opacity:.4; cursor:default; }
 #demo .ds-command-toast { position:absolute; z-index:999; left:50%; top:45%; max-width:85%; transform:translate(-50%,-50%); padding:12px 18px; border-radius:16px; background:rgba(36,15,27,.88); color:#fff; text-align:center; font-size:14px; line-height:20px; pointer-events:none; }
 
+/* Device-language switching and language-pack OTA. Progress values come from device reports. */
+body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-root { display:block!important; }
+body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-root { top:56px!important; }
+#demo .ds-language-flow { position:absolute; inset:156px 28px 142px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+#demo .ds-language-flow h2 { margin:28px 0 0; color:#240f1b; font-size:20px; line-height:28px; font-weight:600; }
+#demo .ds-language-flow>p { max-width:310px; margin:12px 0 0; color:#9f969b; font-size:13px; line-height:20px; }
+#demo .ds-language-flow .ds-language-target { margin-top:6px; color:#5f555b; }
+#demo .ds-language-spinner { box-sizing:border-box; width:104px; height:104px; margin-top:52px; border:5px solid #eee9eb; border-top-color:#90002e; border-radius:50%; animation:ds-language-spin 1s linear infinite; }
+@keyframes ds-language-spin { to { transform:rotate(360deg); } }
+#demo .ds-language-result-icon { box-sizing:border-box; display:grid; place-items:center; width:112px; height:112px; margin-top:42px; border:3px solid #90002e; border-radius:50%; color:#90002e; font-size:46px; line-height:1; font-weight:400; }
+#demo .ds-language-result-icon.is-failed { border-color:#eb4747; color:#eb4747; }
+#demo .ds-language-actions { position:absolute; left:20px; right:20px; bottom:48px; display:flex; flex-direction:column; gap:10px; }
+#demo .ds-language-actions button { width:100%; min-height:52px; border:0; border-radius:28px; background:#f3efed; color:#746b70; font-size:15px; font-weight:500; }
+#demo .ds-language-actions button.is-primary { background:#90002e; color:#fff; }
+#demo .ds-language-progress { position:relative; display:grid; place-items:center; width:144px; height:144px; margin-top:32px; border-radius:50%; background:conic-gradient(#90002e calc(var(--language-progress) * 1%),#eee9eb 0); }
+#demo .ds-language-progress::after { position:absolute; content:''; inset:5px; border-radius:50%; background:#f9f7f5; }
+#demo .ds-language-progress>div { position:relative; z-index:1; display:flex; align-items:baseline; }
+#demo .ds-language-progress strong { color:#240f1b; font-size:44px; line-height:52px; font-weight:400; }
+#demo .ds-language-progress span { margin-left:3px; color:#746b70; font-size:15px; }
+#demo .ds-language-flow .ds-language-ota-note { max-width:310px; margin-top:30px; color:#9f969b; font-size:12px; line-height:20px; text-align:left; }
+#demo .ds-language-confirm .ds-language-result-icon { border-color:#eee9eb; background:#fff; }
+@media (prefers-reduced-motion:reduce) { #demo .ds-language-spinner { animation:none; border-color:#90002e; } }
+
 /* Reuse the existing leak-detection bottom guidance panel. */
 #demo .v3-travel-lock-layer .sa-fit-guide-panel { padding:24px; }
 #demo .v3-travel-lock-layer .v3-travel-lock-close { flex:none; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.95); box-shadow:0 4px 18px rgba(30,10,22,.04); }

@@ -10,7 +10,7 @@ function load(saved = {}, search = '') {
   const ctx = {state:{page:'control'},location:{search},URLSearchParams,Promise,Number,JSON,
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     document:{readyState:'loading',getElementById:()=>root,addEventListener(){},createElement:()=>({setAttribute(){},remove(){}})},
-    setTimeout(){return 1;},clearTimeout(){}};
+    setTimeout(fn){if(typeof fn==='function')fn();return 1;},clearTimeout(){}};
   ctx.window = ctx; ctx.v4View=()=>{};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../device-settings.js'),'utf8'),ctx);
   return {ctx,api:ctx.V3ProSettings,notices,storage};
@@ -77,4 +77,62 @@ test('device language failure, timeout, travel lock, disconnection and unsupport
   assert.equal(await api.setDeviceLanguage('not-supported'),false);
   assert.equal(api.reportDeviceLanguage('not-supported'),false);
   assert.equal(api.deviceLanguage(),'en');
+});
+test('installed language package shows loading then success and Got it returns to settings',async()=>{
+  const {ctx,api}=load({'v3-pro-device-language':'en'},'?language-package=available&language-result=success');
+  const operation=api.setDeviceLanguage('ja');
+  assert.equal(api.languageFlowState().stage,'direct-loading');
+  assert.equal(api.deviceLanguage(),'en');
+  assert.equal(await operation,true);
+  assert.equal(api.languageFlowState().stage,'direct-success');
+  assert.equal(api.deviceLanguage(),'ja');
+  api.acknowledgeLanguageResult();
+  assert.equal(ctx.state.page,'settings');
+  assert.equal(api.deviceLanguage(),'ja');
+});
+test('installed language package failure keeps the device language and Got it returns to settings',async()=>{
+  const {ctx,api}=load({'v3-pro-device-language':'en'},'?language-package=available&language-result=failed');
+  assert.equal(await api.setDeviceLanguage('fr'),false);
+  assert.equal(api.languageFlowState().stage,'direct-failed');
+  assert.equal(api.deviceLanguage(),'en');
+  api.acknowledgeLanguageResult();
+  assert.equal(ctx.state.page,'settings');
+  assert.equal(api.deviceLanguage(),'en');
+});
+test('missing language package uses OTA confirmation, download, installation and success',async()=>{
+  const {ctx,api}=load({'v3-pro-device-language':'en'},'?language-package=ota&language-result=success');
+  assert.equal(await api.setDeviceLanguage('de'),true);
+  assert.equal(api.languageFlowState().stage,'ota-confirm');
+  assert.equal(api.deviceLanguage(),'en');
+  assert.equal(await api.startLanguageOta(),true);
+  assert.equal(api.languageFlowState().stage,'ota-success');
+  assert.equal(api.deviceLanguage(),'de');
+  api.acknowledgeLanguageResult();
+  assert.equal(ctx.state.page,'settings');
+});
+test('OTA download failure can retry without changing the reported language',async()=>{
+  const {ctx,api}=load({'v3-pro-device-language':'en'},'?language-package=ota&language-result=download-failed');
+  await api.setDeviceLanguage('es');
+  assert.equal(await api.startLanguageOta(),false);
+  assert.equal(api.languageFlowState().stage,'ota-download-failed');
+  assert.equal(api.deviceLanguage(),'en');
+  ctx.location.search='?language-package=ota&language-result=success';
+  assert.equal(await api.startLanguageOta(),true);
+  assert.equal(api.languageFlowState().stage,'ota-success');
+  assert.equal(api.deviceLanguage(),'es');
+});
+test('OTA installation failure retries installation and cancel preserves the original language',async()=>{
+  const {ctx,api}=load({'v3-pro-device-language':'en'},'?language-package=ota&language-result=install-failed');
+  await api.setDeviceLanguage('zh-TW');
+  assert.equal(await api.startLanguageOta(),false);
+  assert.equal(api.languageFlowState().stage,'ota-install-failed');
+  assert.equal(api.deviceLanguage(),'en');
+  ctx.location.search='?language-package=ota&language-result=success';
+  assert.equal(await api.startLanguageOta(),true);
+  assert.equal(api.languageFlowState().stage,'ota-success');
+  assert.equal(api.deviceLanguage(),'zh-TW');
+  await api.setDeviceLanguage('fr');
+  api.cancelLanguageOta();
+  assert.equal(ctx.state.page,'device-language');
+  assert.equal(api.deviceLanguage(),'zh-TW');
 });

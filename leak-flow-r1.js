@@ -1210,8 +1210,15 @@
     var content = host && host.querySelector('.demo-trigger-content');
     if (!content) return;
     var groups = content.querySelectorAll('.demo-trigger-group');
-    for (var i = 0; i < groups.length; i += 1) groups[i].remove();
-    content.insertAdjacentHTML('afterbegin', triggerGroupMarkup());
+    for (var i = 0; i < groups.length; i += 1) {
+      var group = groups[i];
+      if (group.classList.contains('sa-trigger-group') ||
+          group.hasAttribute('data-device-language-controls') ||
+          group.hasAttribute('data-travel-lock-controls') ||
+          group.hasAttribute('data-notice-scroll-preview-group')) continue;
+      group.remove();
+    }
+    if (!content.querySelector('.sa-trigger-group')) content.insertAdjacentHTML('afterbegin', triggerGroupMarkup());
     syncTriggerStatus();
   }
 
