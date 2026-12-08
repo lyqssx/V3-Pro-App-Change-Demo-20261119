@@ -394,7 +394,7 @@
   function installLanguageTriggers() {
     var content = document.querySelector('.demo-trigger-content');
     if (!content || content.querySelector('[data-device-language-controls]')) return;
-    content.insertAdjacentHTML('beforeend', '<section class="demo-trigger-group" data-device-language-controls><h3>设备语言</h3><div class="demo-trigger-grid">' +
+    content.insertAdjacentHTML('afterbegin', '<section class="demo-trigger-group" data-device-language-controls><h3>设备语言</h3><div class="demo-trigger-grid">' +
       '<button type="button" class="demo-trigger-action" data-language-simulation="available-success"><b>已有语言包 · 切换成功</b></button>' +
       '<button type="button" class="demo-trigger-action" data-language-simulation="available-failed"><b>已有语言包 · 切换失败</b></button>' +
       '<button type="button" class="demo-trigger-action is-primary" data-language-simulation="ota-success"><b>无语言包 · OTA 成功</b></button>' +
@@ -416,7 +416,9 @@
     return true;
   }
   document.addEventListener('click', function (event) {
-    var button = event.target.closest && event.target.closest('[data-language-simulation]');
+    var target = event.target;
+    if (target.closest && target.closest('.demo-trigger-toggle')) installLanguageTriggers();
+    var button = target.closest && target.closest('[data-language-simulation]');
     if (!button) return;
     event.preventDefault(); event.stopImmediatePropagation();
     configureLanguageSimulation(button.getAttribute('data-language-simulation'));
