@@ -33,11 +33,11 @@
     {code:'th', label:'ไทย'},
     {code:'sv', label:'Svenska'},
     {code:'da', label:'Dansk'},
-    {code:'no', label:'Norsk'},
-    {code:'fi', label:'Suomi'},
+    {code:'no', label:'Norsk bokmål'},
     {code:'pl', label:'Polski'},
-    {code:'cs', label:'Čeština'},
+    {code:'fi', label:'Suomi'},
     {code:'id', label:'Bahasa Indonesia'},
+    {code:'cs', label:'Čeština'},
     {code:'ms', label:'Bahasa Melayu'},
     {code:'vi', label:'Tiếng Việt'},
     {code:'fil', label:'Filipino'},
@@ -144,9 +144,15 @@
       '<button class="ds-delete ds-card" data-settings-action="delete">Delete</button></main>';
   }
   function deviceLanguagePage() {
+    var systemLocale = navigator.language || 'en';
+    var displayNames = new Intl.DisplayNames([systemLocale, 'en'], {type:'language', languageDisplay:'standard'});
     return '<main class="ds-language-content"><p class="ds-language-note">This changes the device language only. Your app language stays the same.</p><div class="ds-card ds-language-list" role="radiogroup" aria-label="Device language">' + deviceLanguages.map(function (item) {
       var selected = item.code === deviceLanguage;
-      return '<button type="button" role="radio" aria-checked="' + selected + '" data-device-language="' + item.code + '" ' + (deviceLanguagePending ? 'disabled' : '') + '><span dir="auto">' + escapeText(item.label) + '</span>' + (selected ? '<span class="ds-language-check" aria-hidden="true">✓</span>' : '') + '</button>';
+      var languageTag = {'zh-CN':'zh-Hans', 'zh-TW':'zh-Hant', no:'nb'}[item.code] || item.code;
+      return '<button type="button" role="radio" aria-checked="' + selected + '" data-device-language="' + item.code + '" ' + (deviceLanguagePending ? 'disabled' : '') + '>' +
+        '<span class="ds-language-label"><span lang="' + languageTag + '" dir="auto">' + escapeText(item.label) + '</span>' +
+        '<span class="ds-language-translation" lang="' + escapeText(systemLocale) + '" dir="auto">' + escapeText(displayNames.of(languageTag)) + '</span></span>' +
+        (selected ? '<span class="ds-language-check" aria-hidden="true">✓</span>' : '') + '</button>';
     }).join('') + '</div></main>';
   }
   function languageResultIcon(success) {
