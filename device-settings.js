@@ -233,10 +233,9 @@
   }
   function languageSimulation() {
     var params = new URLSearchParams(location.search);
-    var legacyResult = params.get('command-result');
     return {
       package: params.get('language-package') === 'ota' ? 'ota' : 'available',
-      result: params.get('language-result') || (legacyResult === 'failed' || legacyResult === 'timeout' ? 'failed' : 'success')
+      result: params.get('language-result') || 'success'
     };
   }
   function languageWait(ms) {

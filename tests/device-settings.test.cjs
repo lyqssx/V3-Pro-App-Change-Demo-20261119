@@ -66,8 +66,8 @@ test('device language changes only after acknowledgement and is stored on the de
   api.refreshDeviceState();
   assert.equal(api.deviceLanguage(),'zh-CN');
 });
-test('device language failure, timeout, travel lock, disconnection and unsupported values preserve the reported state',async()=>{
-  for(const search of ['?command-result=failed','?command-result=timeout','?travel-lock=1','?device-connected=0']){
+test('travel lock, disconnection and unsupported values preserve the reported device language',async()=>{
+  for(const search of ['?travel-lock=1','?device-connected=0']){
     const {api,storage}=load({'v3-pro-device-language':'en'},search);
     assert.equal(await api.setDeviceLanguage('fr'),false);
     assert.equal(api.deviceLanguage(),'en');
@@ -77,6 +77,14 @@ test('device language failure, timeout, travel lock, disconnection and unsupport
   assert.equal(await api.setDeviceLanguage('not-supported'),false);
   assert.equal(api.reportDeviceLanguage('not-supported'),false);
   assert.equal(api.deviceLanguage(),'en');
+});
+test('generic settings failure and timeout do not affect language changes',async()=>{
+  for(const result of ['failed','timeout']){
+    const {api}=load({},'?command-result='+result);
+    assert.equal(await api.setDeviceLanguage('fr'),true);
+    assert.equal(api.languageFlowState().stage,'direct-success');
+    assert.equal(api.deviceLanguage(),'fr');
+  }
 });
 test('installed language package shows loading then success and Got it returns to settings',async()=>{
   const {ctx,api}=load({'v3-pro-device-language':'en'},'?language-package=available&language-result=success');
