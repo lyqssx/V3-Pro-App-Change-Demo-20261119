@@ -116,3 +116,27 @@ test('idle last-side warning uses English acknowledgment copy',()=>{
   assert.match(warning.innerHTML,/>Got it</);assert.doesNotMatch(warning.innerHTML,/End Pumping|Cancel/);
   callbacks['[data-v57-warning-cancel]']({preventDefault(){},stopImmediatePropagation(){}});assert.equal(removed,true);
 });
+
+test('side-open notice waits for Got it and leaves the side off on Cancel',()=>{
+  for(const action of ['confirm','cancel']) {
+    const callbacks={};let removed=false;
+    const warning={innerHTML:'',querySelector:s=>({addEventListener:(_,fn)=>callbacks[s]=fn}),remove(){removed=true;}};
+    const {ctx}=load('stimulation',{root:{querySelectorAll:()=>[],querySelector:()=>null,appendChild(){}},document:{createElement:()=>warning}});
+    ctx.state.levelEnabledL=false;ctx.state.running=true;ctx.state.paused=false;
+    ctx.__toggleV57Side('l');
+    assert.equal(ctx.state.levelEnabledL,false);
+    assert.match(warning.innerHTML,/Starting suction on this side/);
+    assert.match(warning.innerHTML,/>Got it</);
+    assert.match(warning.innerHTML,/>Cancel</);
+    callbacks['[data-v57-warning-'+action+']']({preventDefault(){},stopImmediatePropagation(){}});
+    assert.equal(removed,true);
+    assert.equal(ctx.state.levelEnabledL,action==='confirm');
+    assert.equal(ctx.state.levelL,2);
+    if(action==='cancel'){
+      ctx.__toggleV57Side('l');
+      assert.match(warning.innerHTML,/Starting suction on this side/);
+      callbacks['[data-v57-warning-confirm]']({preventDefault(){},stopImmediatePropagation(){}});
+      assert.equal(ctx.state.levelEnabledL,true);
+    }
+  }
+});

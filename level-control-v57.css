@@ -341,6 +341,7 @@
 #demo .v57-side-warning__sheet--idle { width: 330px; }
 #demo .v57-side-warning__sheet--idle > div:last-child { display: block; }
 #demo .v57-side-warning__sheet--idle > div:last-child button { width: 100%; }
+#demo .v57-side-warning__sheet--idle > div:last-child button + button { margin-top: 8px; }
 
 /* Figma Alert (10130:91447). Both last-side states share this layout. */
 #demo .v57-side-warning__sheet--last-side {

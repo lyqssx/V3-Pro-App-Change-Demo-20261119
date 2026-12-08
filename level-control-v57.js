@@ -184,18 +184,27 @@
       showBothOffPrompt();
       return;
     }
+    if (enabling && state.running && !state.paused && !openNoticeShown) {
+      var warning = showSideWarning(
+        '<h3>Starting suction on this side</h3><p>This side will start pumping at the level currently shown.</p>' +
+        '<div><button type="button" data-v57-warning-confirm>Got it</button><button type="button" data-v57-warning-cancel>Cancel</button></div>',
+        'idle'
+      );
+      warning.querySelector('[data-v57-warning-confirm]').addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        state[enabledKey] = true;
+        syncSideDom(side, true);
+        syncBothDom();
+        openNoticeShown = true;
+        try { localStorage.setItem(openNoticeKey, '1'); } catch {}
+        warning.remove();
+      });
+      return;
+    }
     state[enabledKey] = enabling;
     syncSideDom(side, enabling);
     syncBothDom();
-    if (enabling && state.running && !state.paused && !openNoticeShown) {
-      showSideWarning(
-        '<h3>Starting suction on this side</h3><p>This side will start pumping at the level currently shown.</p>' +
-        '<div><button type="button" data-v57-warning-cancel>Got it</button></div>',
-        'idle'
-      );
-      openNoticeShown = true;
-      try { localStorage.setItem(openNoticeKey, '1'); } catch {}
-    }
   }
   window.__applyV57SideToggle = window.__toggleV57Side = toggleSide;
 
@@ -332,11 +341,14 @@
       variant + (lastSide ? ' v57-side-warning__sheet--last-side' : '') + '" role="dialog" aria-modal="true" aria-labelledby="v57-warning-title">' +
       content.replace('<h3>', '<h3 id="v57-warning-title">') + '</div>';
     root.appendChild(warning);
-    warning.querySelector('[data-v57-warning-cancel]').addEventListener('click', function (event) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      warning.remove();
-    });
+    var cancelButton = warning.querySelector('[data-v57-warning-cancel]');
+    if (cancelButton) {
+      cancelButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        warning.remove();
+      });
+    }
     return warning;
   }
 
