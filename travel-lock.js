@@ -17,8 +17,8 @@
     overlay.setAttribute('data-travel-lock-dialog', '');
     overlay.innerHTML = '<div class="sa-scrim"></div><section class="sa-fit-guide-panel">' +
       '<header class="sa-guide-header"><div class="sa-guide-title"><h2>Device locked</h2></div><button type="button" class="v4-circle v3-travel-lock-close" data-travel-lock-dismiss aria-label="Close travel lock guide"><img src="./assets/travel-lock-white-close.svg" alt=""></button></header>' +
-      '<p class="v3-travel-lock-message">Your pump is locked, so that didn’t go through.</p>' +
-      '<p class="v3-unlock-instruction">Hold the <b>heart</b> and <b>R</b> buttons together for <b>5 seconds</b> to unlock it.</p>' +
+      '<p class="v3-travel-lock-message">Your pump is locked, so that didn\'t go through.</p>' +
+      '<p class="v3-unlock-instruction">Follow the on-screen instructions to press the buttons on the device and unlock it.</p>' +
       '<div class="v3-unlock-art" role="img" aria-label="Device buttons: hold Stimulation and R together for 5 seconds"><div class="v3-unlock-device"><img src="./assets/v3-pro-main.png" alt="V3 Pro device"><span class="v3-unlock-target v3-unlock-target--heart"></span><span class="v3-unlock-target v3-unlock-target--right"></span></div><span class="v3-unlock-duration">Hold both for 5 seconds</span></div>' +
       '<button type="button" class="sa-primary v3-unlock-dismiss" data-travel-lock-dismiss>Got it</button></section>';
 
