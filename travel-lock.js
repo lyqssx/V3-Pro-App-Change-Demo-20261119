@@ -1,6 +1,7 @@
 /* A simulated device response gate. Register before legacy command handlers. */
 (function () {
   var host = document.getElementById('demo');
+  var guide = null;
   var pointerNotified = false;
   var enabledNoticeSerial = 0;
   var enabledNoticeTimer;
@@ -8,7 +9,7 @@
   current().travelLocked = new URLSearchParams(location.search).get('travel-lock') === '1';
   function isLocked() { return current().travelLocked === true; }
   function showNotice() {
-    if (host.querySelector('[data-travel-lock-dialog]')) return;
+    if (guide) return;
     var overlay = document.createElement('div');
     overlay.className = 'sa-layer sa-guide-layer v3-travel-lock-layer';
     overlay.setAttribute('role', 'dialog');
@@ -19,10 +20,11 @@
       '<header class="sa-guide-header"><div class="sa-guide-title"><h2>Device locked</h2></div><button type="button" class="v4-circle v3-travel-lock-close" data-travel-lock-dismiss aria-label="Close travel lock guide"><img src="./assets/travel-lock-white-close.svg" alt=""></button></header>' +
       '<p class="v3-travel-lock-message">Your pump is locked, so that didn\'t go through.</p>' +
       '<p class="v3-unlock-instruction">Follow the on-screen instructions to press the buttons on the device and unlock it.</p>' +
-      '<div class="v3-unlock-art" role="img" aria-label="Device buttons: hold Stimulation and R together for 5 seconds"><div class="v3-unlock-device"><img src="./assets/v3-pro-main.png" alt="V3 Pro device"><span class="v3-unlock-target v3-unlock-target--heart"></span><span class="v3-unlock-target v3-unlock-target--right"></span></div><span class="v3-unlock-duration">Hold both for 5 seconds</span></div>' +
+      '<div class="v3-unlock-art" role="img" aria-label="Device buttons: hold Stimulation and R together for 5 seconds"><div class="v3-unlock-device"><img src="./assets/v3-pro-main.png" alt="V3 Pro device"><span class="v3-unlock-target v3-unlock-target--heart"></span><span class="v3-unlock-target v3-unlock-target--right"></span></div></div>' +
       '<button type="button" class="sa-primary v3-unlock-dismiss" data-travel-lock-dismiss>Got it</button></section>';
 
-    host.appendChild(overlay);
+    guide = overlay;
+    host.appendChild(guide);
   }
   var commandActions = ['start','pause','finish','mode','manual','confirm','speed','auto','side-toggle'];
   function commandTarget(target) {
@@ -63,8 +65,6 @@
     var wasLocked = s.travelLocked === true;
     s.travelLocked = !!value;
     pointerNotified = false;
-    var old = host.querySelector('[data-travel-lock-dialog]');
-    if (old) old.remove();
     if (s.travelLocked && !wasLocked) {
       var id = 'travel-lock-enabled-' + (++enabledNoticeSerial);
       s.controlNotice = {kind:'travel-lock-enabled',id:id,startedAt:Date.now(),backdrop:true,text:'Travel lock enabled.'};
@@ -107,7 +107,13 @@
   }
   document.addEventListener('click', function (event) {
     var dismiss = event.target.closest && event.target.closest('[data-travel-lock-dismiss]');
-    if (dismiss) { event.preventDefault(); event.stopImmediatePropagation(); var dialog = dismiss.closest('[data-travel-lock-dialog]'); if (dialog) dialog.remove(); return; }
+    if (dismiss && guide && guide.contains(dismiss)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      guide.remove();
+      guide = null;
+      return;
+    }
     var button = event.target.closest && event.target.closest('[data-travel-lock-trigger]');
     if (!button) return;
     event.preventDefault(); event.stopImmediatePropagation();
@@ -118,6 +124,10 @@
   function boot() {
     installTriggers();
     new MutationObserver(installTriggers).observe(document.body, {childList:true, subtree:true});
+    new MutationObserver(function () {
+      // Views replace the demo contents, but the user owns dismissal.
+      if (guide && guide.parentNode !== host) host.appendChild(guide);
+    }).observe(host, {childList:true});
   }
   window.V3ProTravelLock = {canEnable:canEnable, isLocked:isLocked, setLocked:setLocked, showBlocked:showNotice};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

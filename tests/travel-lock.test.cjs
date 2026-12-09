@@ -35,6 +35,7 @@ test('one pointer gesture creates one leak-style bottom sheet with exact guidanc
   assert.match(layers[0].innerHTML,/sa-fit-guide-panel/);
   assert.ok(layers[0].innerHTML.includes("Your pump is locked, so that didn't go through."));
   assert.ok(layers[0].innerHTML.includes('<p class="v3-unlock-instruction">Follow the on-screen instructions to press the buttons on the device and unlock it.</p>'));
+  assert.doesNotMatch(layers[0].innerHTML, /Hold both for 5 seconds/);
   assert.match(layers[0].innerHTML,/assets\/v3-pro-main.png/);
 });
 test('unlock trigger overrides a locked URL seed and restores command availability',()=>{
@@ -42,7 +43,7 @@ test('unlock trigger overrides a locked URL seed and restores command availabili
   assert.equal(ctx.V3ProTravelLock.isLocked(),true);
   dispatch('click',action('start'));assert.equal(layers.length,1);
   ctx.V3ProTravelLock.setLocked(false);
-  assert.equal(layers.length,0);
+  assert.equal(layers.length,1);
   assert.equal(dispatch('click',action('start')).stopped,undefined);
   assert.equal(ctx.V3ProTravelLock.isLocked(),false);
 });

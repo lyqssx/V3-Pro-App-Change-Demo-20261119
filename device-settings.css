@@ -123,7 +123,6 @@ body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-root { top:56p
 #demo .v3-unlock-target { position:absolute; width:28px; height:28px; transform:translate(-50%,-50%); border:2px solid #90002e; border-radius:50%; background:rgba(255,255,255,.15); box-shadow:0 0 0 5px rgba(144,0,46,.12); }
 #demo .v3-unlock-target--heart { left:60%; top:52%; }
 #demo .v3-unlock-target--right { left:80%; top:70%; }
-#demo .v3-unlock-duration { position:absolute; left:12px; bottom:12px; padding:6px 10px; border-radius:12px; background:#fff; color:#90002e; font-size:12px; font-weight:500; line-height:18px; }
 #demo .v3-unlock-dismiss { width:100%; margin-top:18px; flex:none; }
 
 /* White bottom-sheet treatment from Figma 8311:42684. */
@@ -146,7 +145,6 @@ body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-root { top:56p
 #demo .v3-unlock-target { box-sizing:border-box; width:6.147541%; height:7.529412%; border:1.2px solid #90002e; background:transparent; box-shadow:none; pointer-events:none; }
 #demo .v3-unlock-target--heart { left:58.442623%; top:34%; transform:translate(-50%,-50%) rotate(-3deg); }
 #demo .v3-unlock-target--right { left:75.163934%; top:46%; transform:translate(-50%,-50%) rotate(-3deg); }
-#demo .v3-unlock-duration { position:static; display:block; width:fit-content; margin:8px auto 0; padding:0; background:transparent; font-size:12px; line-height:18px; }
 
 /* Keep language simulations visible when the language picker is open. */
 body:has(#demo .ds-page[data-language-demo="true"]) .demo-trigger-content:has(> [data-device-language-controls]) > .demo-trigger-group:not([data-device-language-controls]) { display: none; }
