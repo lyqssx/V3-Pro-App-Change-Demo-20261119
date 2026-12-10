@@ -112,7 +112,7 @@ test('idle last-side warning uses English acknowledgment copy',()=>{
   const link={dataset:{v57SideToggle:'r'},addEventListener:(_,fn)=>link.handler=fn};
   const {ctx}=load('stimulation',{root:{querySelectorAll:()=>[link],querySelector:()=>null,appendChild(){}},document:{createElement:()=>warning}});
   ctx.state.levelEnabledL=false;ctx.state.running=false;link.handler({preventDefault(){},stopImmediatePropagation(){}});
-  assert.doesNotMatch(warning.innerHTML,/<img/);assert.match(warning.innerHTML,/Turn on the other side before turning this side off[.]/);
+  assert.doesNotMatch(warning.innerHTML,/<img/);assert.match(warning.innerHTML,/Keep at least one side on to start pumping[.]/);
   assert.match(warning.innerHTML,/>Got it</);assert.doesNotMatch(warning.innerHTML,/End Pumping|Cancel/);
   callbacks['[data-v57-warning-cancel]']({preventDefault(){},stopImmediatePropagation(){}});assert.equal(removed,true);
 });

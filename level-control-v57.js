@@ -355,14 +355,14 @@
   function showBothOffPrompt() {
     if (!state.running && !state.paused) {
       showSideWarning(
-        '<h3>Cannot turn off both sides</h3><p>Turn on the other side before turning this side off.</p>' +
+        '<h3>Can’t turn off this side</h3><p>The other side is already off. Keep at least one side on to start pumping.</p>' +
         '<div><button type="button" data-v57-warning-cancel>Got it</button></div>',
         'idle', true
       );
       return;
     }
     var warning = showSideWarning(
-      '<h3>Cannot turn off both sides</h3><p>Both sides cannot be turned off at the same time. Would you like to end pumping?</p>' +
+      '<h3>Can’t turn off this side</h3><p>The other side is already off. Would you like to end this session?</p>' +
       '<div><button type="button" data-v57-warning-end>End Pumping</button><button type="button" data-v57-warning-cancel>Cancel</button></div>',
       'running', true
     );
